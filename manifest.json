@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "GGV Dialer — Power Dialer WhatsApp",
+  "short_name": "GGV Dialer",
+  "version": "0.1.0",
+  "description": "Discador power-dialer para SDRs ligarem pelo WhatsApp Web. Origina chamada via OpenWA local (/calls/outgoing).",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GGV Dialer — abre painel"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://business.whatsapp.com/*",
+    "http://localhost:2785/*",
+    "http://127.0.0.1:2785/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://business.whatsapp.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-dialer": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L"
+      },
+      "description": "Abre o painel do GGV Dialer"
+    }
+  }
+}
